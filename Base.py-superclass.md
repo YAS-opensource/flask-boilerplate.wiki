@@ -10,8 +10,9 @@ The `Base.py` file is located at `src/views/base` directory of the project folde
 
 ## Methods ##
 
-Currently there are two methods in this class:
+Currently there are three methods in this class:
  - `get()`
+ - `post()`
  - `object_to_dict()`
 
 ### 1. `get()` ###
@@ -27,7 +28,20 @@ Currently there are two methods in this class:
 
 A `json` response and status code
 
-### 2. `object_to_dict()` ###
+### 2. `post()` ###
+
+#### Parameters ####
+
+ - `Class`: Model class to create new instance
+ - `attributes`: A tuple containing the attributes to check the post_data
+ - `process_func`: A function to process the post_data for creating new `Class` object
+ - `status_kwargs`: A dictionary containing `success_code`, `fail_code` and `fail_msg` for sending response
+
+#### Returns ####
+
+A `json` response and status code
+
+### 3. `object_to_dict()` ###
 
 #### Parameters ####
  - `class_object`: An instance of `Class`
@@ -63,6 +77,9 @@ from src.defs.decorators import login_required
 class CustomAPI(BaseAPI):
     def get(self):
         return super().get()
+
+	def post(self):
+		return super().post()
 ```
 
 3. Now we need to fill in the parameters for completing the request. Let's suppose we want to send the attributes `id` and `name` of the `MyModel` objects which have `id` equal to `2`. So, we do something like this:
@@ -72,6 +89,9 @@ class CustomAPI(BaseAPI):
     def get(self):
         query_kwargs = {"id": 2}
         return super().get()
+
+	def post(self):
+		return super().post()
 ```
 
 4. Now adding the attributes and fail_msg:
@@ -83,9 +103,39 @@ class CustomAPI(BaseAPI):
         attributes = ("id", "name")
         fail_msg = "No objects found"
         return super().get(MyModel, fail_msg, query_kwargs, attributes)
+
+	def post(self):
+		return super().post()
 ```
 
-5. After completing the `custom.py` file, path is needed to be added on `src/routers.py`:
+5. Now for completing the `post()` method, we need a process function that processes the post data. Let's complete the method like this:
+
+```python
+class CustomAPI(BaseAPI):
+    def get(self):
+        query_kwargs = {"id": 2}
+        attributes = ("id", "name")
+        fail_msg = "No objects found"
+        return super().get(MyModel, fail_msg, query_kwargs, attributes)
+
+	def post(self):
+		def process_func(post_data):
+			return {
+				"id": post_data["id"],
+				"name": post_data["name"],
+				"description: post_data["description"]
+			}
+
+		attributes = ("id", "name", "description")
+		status_kwargs = {
+			"success_code": 201,
+			"fail_code": 500,
+			"fail_msg": "Internal Server Error."
+		}
+		return super().post(Class, attributes, process_func, status_kwargs)
+```
+
+6. After completing the `custom.py` file, path is needed to be added on `src/routers.py`:
 
 ```python
 from flask import Blueprint
@@ -96,10 +146,10 @@ auth_blueprint = Blueprint("auth", __name__)
 
 custom_view = CustomAPI.as_view("custom_api")
 
-auth_blueprint.add_url_rule("/custom", view_func=custom_view, methods=["GET"])
+auth_blueprint.add_url_rule("/custom", view_func=custom_view, methods=["GET", "POST"])
 ```
 
-6. After running the project and going <http://127.0.0.1:5000/custom>, there should be some responses like this:
+7. After running the project and going <http://127.0.0.1:5000/custom>, there should be some responses like this:
 
 ```json
 {
