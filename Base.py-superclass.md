@@ -20,9 +20,9 @@ Currently there are three methods in this class:
 #### Parameters ####
 
  - `Class`: Model class to query objects
- - `fail_msg`: Failure message if no object is found in the query
- - `query_kwargs`: A dictionary containing query parameters
  - `attributes`: A tuple containing the `Class` attributes of the query objects that are sent on the get request
+ - `status_kwargs`: A dictionary containing `success_code`, `fail_code` and `fail_msg` for sending response
+ - `query_kwargs`: A dictionary containing query parameters
 
 #### Returns ####
 
@@ -101,8 +101,12 @@ class CustomAPI(BaseAPI):
     def get(self):
         query_kwargs = {"id": 2}
         attributes = ("id", "name")
-        fail_msg = "No objects found"
-        return super().get(MyModel, fail_msg, query_kwargs, attributes)
+        status_kwargs = {
+            "success_code": 200,
+            "fail_code": 404,
+            "fail_msg": "No objects found."
+        }
+        return super().get(MyModel, attributes, status_kwargs, query_kwargs)
 
     def post(self):
         return super().post()
@@ -115,8 +119,12 @@ class CustomAPI(BaseAPI):
     def get(self):
         query_kwargs = {"id": 2}
         attributes = ("id", "name")
-        fail_msg = "No objects found"
-        return super().get(MyModel, fail_msg, query_kwargs, attributes)
+        status_kwargs = {
+            "success_code": 200,
+            "fail_code": 404,
+            "fail_msg": "No objects found."
+        }
+        return super().get(MyModel, attributes, status_kwargs, query_kwargs)
 
     def post(self):
         def process_func(post_data):
@@ -153,21 +161,21 @@ auth_blueprint.add_url_rule("/custom", view_func=custom_view, methods=["GET", "P
 
 ```json
 {
-    "data": [
-        {
-            "id": 2,
-            "name": "something"
-        }
-    ], 
-    "status": "success"
+  "data": [
+    {
+      "id": 2,
+      "name": "something"
+    }
+  ], 
+  "status": "success"
 }
 ```
 
 If there is no object in the database that matches the query, you'll get something like this:
 ```json
 {
-    "data": [], 
-    "message": "No doctors found", 
-    "status": "failed"
+  "data": [], 
+  "message": "No objects found.", 
+  "status": "fail"
 }
 ```
