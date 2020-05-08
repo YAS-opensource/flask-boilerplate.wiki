@@ -300,7 +300,7 @@ Blacklisted token
 
 ##### 5. Response: 401 #####
 
-Invalid token
+Invalid or missing token
 
 ###### Headers ######
 
