@@ -335,7 +335,7 @@ Invalid or missing token
 ```bash
 curl --header "Authorization: Bearer your_token" \
      --request GET \
-     http://localhost:5000/auth/status
+     http://localhost:5000/auth/logout
 ```
 
 ##### 1. Response: 200 #####
