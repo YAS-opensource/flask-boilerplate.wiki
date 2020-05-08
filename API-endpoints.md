@@ -467,3 +467,25 @@ Missing token
   "status": "fail"
 }
 ```
+
+##### 7. Response: 500 #####
+
+Database errors
+
+###### Headers ######
+
+1. `content-type`: application/json
+
+###### Body ######
+
+1. `message`
+2. `status`
+
+###### Format ######
+
+```bash
+{
+  "message": database_error, 
+  "status": "fail"
+}
+```
