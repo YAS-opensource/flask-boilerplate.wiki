@@ -78,8 +78,8 @@ class CustomAPI(BaseAPI):
     def get(self):
         return super().get()
 
-	def post(self):
-		return super().post()
+    def post(self):
+        return super().post()
 ```
 
 3. Now we need to fill in the parameters for completing the request. Let's suppose we want to send the attributes `id` and `name` of the `MyModel` objects which have `id` equal to `2`. So, we do something like this:
@@ -90,8 +90,8 @@ class CustomAPI(BaseAPI):
         query_kwargs = {"id": 2}
         return super().get()
 
-	def post(self):
-		return super().post()
+    def post(self):
+        return super().post()
 ```
 
 4. Now adding the attributes and fail_msg:
@@ -104,8 +104,8 @@ class CustomAPI(BaseAPI):
         fail_msg = "No objects found"
         return super().get(MyModel, fail_msg, query_kwargs, attributes)
 
-	def post(self):
-		return super().post()
+    def post(self):
+        return super().post()
 ```
 
 5. Now for completing the `post()` method, we need a process function that processes the post data. Let's complete the method like this:
@@ -118,21 +118,21 @@ class CustomAPI(BaseAPI):
         fail_msg = "No objects found"
         return super().get(MyModel, fail_msg, query_kwargs, attributes)
 
-	def post(self):
-		def process_func(post_data):
-			return {
-				"id": post_data["id"],
-				"name": post_data["name"],
-				"description: post_data["description"]
-			}
+    def post(self):
+        def process_func(post_data):
+            return {
+                "id": post_data["id"],
+                "name": post_data["name"],
+                "description: post_data["description"]
+            }
 
-		attributes = ("id", "name", "description")
-		status_kwargs = {
-			"success_code": 201,
-			"fail_code": 500,
-			"fail_msg": "Internal Server Error."
-		}
-		return super().post(Class, attributes, process_func, status_kwargs)
+        attributes = ("id", "name", "description")
+        status_kwargs = {
+            "success_code": 201,
+            "fail_code": 500,
+            "fail_msg": "Internal Server Error."
+        }
+        return super().post(Class, attributes, process_func, status_kwargs)
 ```
 
 6. After completing the `custom.py` file, path is needed to be added on `src/routers.py`:
