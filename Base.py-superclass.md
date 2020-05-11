@@ -129,11 +129,9 @@ class CustomAPI(BaseAPI):
     def post(self):
         def process_func(request):
             post_data = request.get_json()
-            return {
-                "id": post_data["id"],
-                "name": post_data["name"],
-                "description": post_data["description"]
-            }
+            if not post_data:
+                return ("500", "No data provided")
+            return post_data
 
         attributes = ("id", "name", "description")
         status_kwargs = {
