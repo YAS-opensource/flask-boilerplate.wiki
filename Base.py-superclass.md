@@ -132,7 +132,7 @@ class CustomAPI(BaseAPI):
             return {
                 "id": post_data["id"],
                 "name": post_data["name"],
-                "description: post_data["description"]
+                "description": post_data["description"]
             }
 
         attributes = ("id", "name", "description")
