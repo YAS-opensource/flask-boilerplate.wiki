@@ -127,7 +127,8 @@ class CustomAPI(BaseAPI):
         return super().get(MyModel, attributes, status_kwargs, query_kwargs)
 
     def post(self):
-        def process_func(post_data):
+        def process_func(request):
+            post_data = request.get_json()
             return {
                 "id": post_data["id"],
                 "name": post_data["name"],
