@@ -13,6 +13,7 @@ The `Base.py` file is located at `src/views/base` directory of the project folde
 Currently there are three methods in this class:
  - `get()`
  - `post()`
+ - `put()`
  - `object_to_dict()`
 
 ### 1. `get()` ###
@@ -41,7 +42,20 @@ A `json` response and status code
 
 A `json` response and status code
 
-### 3. `object_to_dict()` ###
+### 3. `put()` ###
+
+#### Parameters ####
+
+ - `Class`: Model class to create new instance
+ - `attributes`: A tuple containing the attributes to check the post_data
+ - `process_func`: A function to process the post_data for updating `Class` object
+ - `status_kwargs`: A dictionary containing `success_code`, `fail_code` and `fail_msg` for sending response
+
+#### Returns ####
+
+A `json` response and status code
+
+### 4. `object_to_dict()` ###
 
 #### Parameters ####
  - `class_object`: An instance of `Class`
@@ -127,7 +141,7 @@ class CustomAPI(BaseAPI):
         return super().get(MyModel, attributes, status_kwargs, query_kwargs)
 
     def post(self):
-        def process_func(request):
+        def process_func():
             post_data = request.get_json()
             if not post_data:
                 return ("500", "No data provided")
